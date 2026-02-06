@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Reading Vocabulary Check - Tourism NZ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); min-height: 100vh; }
+        .quiz-card { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.5); border-radius: 2rem; }
+        .sticky-header { position: sticky; top: 0; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px); z-index: 50; border-bottom: 1px solid #e2e8f0; padding: 1rem 0; margin-bottom: 2rem; }
+        .translation-box { background-color: #f8fafc; border-left: 4px solid #0ea5e9; padding: 1.25rem; margin-top: 1rem; font-style: italic; font-size: 0.85rem; color: #64748b; border-radius: 0.75rem; }
+        .correct-input { background-color: #ecfdf5 !important; border-color: #10b981 !important; color: #065f46 !important; font-weight: bold; }
+        .incorrect-input { background-color: #fff1f2 !important; border-color: #f43f5e !important; color: #9f1239 !important; }
+        .answer-hint { font-size: 0.8rem; color: #2563eb; font-weight: bold; margin-left: 0.5rem; display: inline-block; animation: fadeIn 0.4s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: translateY(0); } }
+        .section-header { background: linear-gradient(90deg, #1e3a8a 0%, #3b82f6 100%); color: white; padding: 0.75rem 1.5rem; border-radius: 1rem; display: inline-flex; align-items: center; margin-bottom: 1.5rem; font-weight: 800; box-shadow: 0 4px 15px rgba(30, 58, 138, 0.2); }
+        .input-custom { border: 2px solid #e2e8f0; transition: all 0.2s; border-radius: 0.75rem; }
+        .input-custom:focus { border-color: #3b82f6; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1); outline: none; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+<div class="max-w-4xl mx-auto quiz-card shadow-2xl p-6 md:p-10 border border-white">
+    <!-- Student Setup -->
+    <div id="setupSection" class="mb-10 grid grid-cols-1 md:grid-cols-2 gap-6 bg-white/50 p-6 rounded-3xl border border-blue-100/50 shadow-sm">
+        <div>
+            <label class="block text-xs font-extrabold text-blue-900 mb-2 uppercase tracking-widest">Học viên / Full Name</label>
+            <input type="text" id="studentName" class="w-full input-custom px-4 py-3 text-slate-700 font-semibold" placeholder="Nhập tên của bạn...">
+        </div>
+        <div>
+            <label class="block text-xs font-extrabold text-blue-900 mb-2 uppercase tracking-widest">Ngày làm bài / Date</label>
+            <input type="date" id="testDate" class="w-full input-custom px-4 py-3 text-slate-700 font-semibold">
+        </div>
+    </div>
+
+    <!-- Header & Timer -->
+    <div class="sticky-header flex justify-between items-center rounded-2xl px-4 border-none">
+        <div>
+            <h1 class="text-2xl md:text-3xl font-extrabold text-slate-800 tracking-tight">IELTS VOCAB MASTER ✨</h1>
+            <p class="text-xs text-blue-500 font-bold uppercase tracking-wider">Passage 1: Tourism NZ Website</p>
+        </div>
+        <div id="timerDisplay" class="text-2xl font-mono font-black text-white bg-rose-500 px-6 py-2 rounded-2xl shadow-lg shadow-rose-200">
+            10:00
+        </div>
+    </div>
+
+    <form id="quizForm">
+        <!-- Section I: Definitions -->
+        <div class="mb-16">
+            <h2 class="section-header uppercase tracking-wider">
+                <span class="bg-white/20 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">01</span>
+                Matching Definitions (10đ)
+            </h2>
+            <div class="grid grid-cols-1 gap-3">
+                <div class="flex flex-col md:flex-row md:items-center p-3 hover:bg-white/50 rounded-xl transition group">
+                    <span class="w-44 font-bold text-slate-700">1. Exhilarating</span>
+                    <select name="m1" class="flex-1 input-custom p-2 bg-white text-sm outline-none">
+                        <option value="">-- Chọn định nghĩa --</option>
+                        <option value="b">Gây phấn khích, hào hứng</option>
+                        <option value="a">Cơ sở hạ tầng thiết yếu</option>
+                        <option value="c">Xác thực, đích thực</option>
+                    </select>
+                </div>
+                <div class="flex flex-col md:flex-row md:items-center p-3 hover:bg-white/50 rounded-xl transition group">
+                    <span class="w-44 font-bold text-slate-700">2. Infrastructure</span>
+                    <select name="m2" class="flex-1 input-custom p-2 bg-white text-sm outline-none">
+                        <option value="">-- Chọn định nghĩa --</option>
+                        <option value="a">Hệ thống dịch vụ cơ bản (đường xá, giao thông...)</option>
+                        <option value="b">Tổng thu nhập quốc nội</option>
+                        <option value="c">Lịch trình chuyến đi</option>
+                    </select>
+                </div>
+                <div class="flex flex-col md:flex-row md:items-center p-3 hover:bg-white/50 rounded-xl transition group">
+                    <span class="w-44 font-bold text-slate-700">3. Authentic</span>
+                    <select name="m3" class="flex-1 input-custom p-2 bg-white text-sm outline-none">
+                        <option value="">-- Chọn định nghĩa --</option>
+                        <option value="b">Thật, mang tính bản sắc, nguyên bản</option>
+                        <option value="a">Cá nhân hóa theo ý khách</option>
+                        <option value="c">Đánh giá độc lập</option>
+                    </select>
+                </div>
+                <div class="flex flex-col md:flex-row md:items-center p-3 hover:bg-white/50 rounded-xl transition group">
+                    <span class="w-44 font-bold text-slate-700">4. Expenditure</span>
+                    <select name="m4" class="flex-1 input-custom p-2 bg-white text-sm outline-none">
+                        <option value="">-- Chọn định nghĩa --</option>
+                        <option value="c">Việc chi tiêu, tổng số tiền bỏ ra</option>
+                        <option value="a">Ngành xuất khẩu</option>
+                        <option value="b">Sự đổi mới, sáng tạo</option>
+                    </select>
+                </div>
+                <div class="flex flex-col md:flex-row md:items-center p-3 hover:bg-white/50 rounded-xl transition group">
+                    <span class="w-44 font-bold text-slate-700">5. Itinerary</span>
+                    <select name="m5" class="flex-1 input-custom p-2 bg-white text-sm outline-none">
+                        <option value="">-- Chọn định nghĩa --</option>
+                        <option value="a">Lộ trình hoặc kế hoạch chi tiết cho một chuyến đi</option>
+                        <option value="b">Cơ sở dữ liệu thông tin</option>
+                        <option value="c">Đánh giá chất lượng</option>
+                    </select>
+                </div>
+                <div class="flex flex-col md:flex-row md:items-center p-3 hover:bg-white/50 rounded-xl transition group">
+                    <span class="w-44 font-bold text-slate-700">6. Evaluation</span>
+                    <select name="m6" class="flex-1 input-custom p-2 bg-white text-sm outline-none">
+                        <option value="">-- Chọn định nghĩa --</option>
+                        <option value="b">Sự đánh giá, thẩm định (chất lượng, giá trị)</option>
+                        <option value="a">Sự hiện diện trên mạng</option>
+                        <option value="c">Sự hài lòng của khách</option>
+                    </select>
+                </div>
+                <div class="flex flex-col md:flex-row md:items-center p-3 hover:bg-white/50 rounded-xl transition group">
+                    <span class="w-44 font-bold text-slate-700">7. Long-haul</span>
+                    <select name="m7" class="flex-1 input-custom p-2 bg-white text-sm outline-none">
+                        <option value="">-- Chọn định nghĩa --</option>
+                        <option value="a">Khoảng cách xa (thường nói về chuyến bay)</option>
+                        <option value="b">Lâu dài, bền vững</option>
+                        <option value="c">Tốc độ cao</option>
+                    </select>
+                </div>
+                <div class="flex flex-col md:flex-row md:items-center p-3 hover:bg-white/50 rounded-xl transition group">
+                    <span class="w-44 font-bold text-slate-700">8. Strategy</span>
+                    <select name="m8" class="flex-1 input-custom p-2 bg-white text-sm outline-none">
+                        <option value="">-- Chọn định nghĩa --</option>
+                        <option value="a">Chiến lược hoặc kế hoạch hành động cụ thể</option>
+                        <option value="b">Sự bắt chước, mô phỏng</option>
+                        <option value="c">Kết quả khảo sát</option>
+                    </select>
+                </div>
+                <div class="flex flex-col md:flex-row md:items-center p-3 hover:bg-white/50 rounded-xl transition group">
+                    <span class="w-44 font-bold text-slate-700">9. Independent</span>
+                    <select name="m9" class="flex-1 input-custom p-2 bg-white text-sm outline-none">
+                        <option value="">-- Chọn định nghĩa --</option>
+                        <option value="a">Độc lập, riêng lẻ, không phụ thuộc</option>
+                        <option value="b">Quan trọng, then chốt</option>
+                        <option value="c">Mang tính văn hóa</option>
+                    </select>
+                </div>
+                <div class="flex flex-col md:flex-row md:items-center p-3 hover:bg-white/50 rounded-xl transition group">
+                    <span class="w-44 font-bold text-slate-700">10. Innovation</span>
+                    <select name="m10" class="flex-1 input-custom p-2 bg-white text-sm outline-none">
+                        <option value="">-- Chọn định nghĩa --</option>
+                        <option value="b">Sự đổi mới, cải tiến, sáng kiến mới</option>
+                        <option value="a">Sự ổn định về mặt số lượng</option>
+                        <option value="c">Sự bắt buộc theo tiêu chuẩn</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section II: Collocations -->
+        <div class="mb-16">
+            <h2 class="section-header uppercase tracking-wider">
+                <span class="bg-white/20 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">02</span>
+                IELTS Collocations (5đ)
+            </h2>
+            <div class="space-y-10">
+                <div data-q="mc1">
+                    <p class="mb-4 font-bold text-slate-800 text-lg">1. Tourism is the country's largest _______ sector.</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                        <label class="border-2 p-4 rounded-2xl cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition flex items-center"><input type="radio" name="mc1" value="a" class="mr-3"> import</label>
+                        <label class="border-2 p-4 rounded-2xl cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition flex items-center"><input type="radio" name="mc1" value="b" class="mr-3"> export</label>
+                        <label class="border-2 p-4 rounded-2xl cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition flex items-center"><input type="radio" name="mc1" value="c" class="mr-3"> travel</label>
+                        <label class="border-2 p-4 rounded-2xl cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition flex items-center"><input type="radio" name="mc1" value="d" class="mr-3"> product</label>
+                    </div>
+                </div>
+                <div data-q="mc2">
+                    <p class="mb-4 font-bold text-slate-800 text-lg">2. New Zealand makes use of its _______ scenery as a backdrop for films.</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                        <label class="border-2 p-4 rounded-2xl cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition flex items-center"><input type="radio" name="mc2" value="a" class="mr-3"> simple</label>
+                        <label class="border-2 p-4 rounded-2xl cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition flex items-center"><input type="radio" name="mc2" value="b" class="mr-3"> stunning</label>
+                        <label class="border-2 p-4 rounded-2xl cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition flex items-center"><input type="radio" name="mc2" value="b" class="mr-3"> stunning</label>
+                        <label class="border-2 p-4 rounded-2xl cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition flex items-center"><input type="radio" name="mc2" value="c" class="mr-3"> common</label>
+                        <label class="border-2 p-4 rounded-2xl cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition flex items-center"><input type="radio" name="mc2" value="d" class="mr-3"> local</label>
+                    </div>
+                </div>
+                <div data-q="mc3">
+                    <p class="mb-4 font-bold text-slate-800 text-lg">3. Tourism New Zealand launched a campaign to communicate a new _______ position.</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                        <label class="border-2 p-4 rounded-2xl cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition flex items-center"><input type="radio" name="mc3" value="a" class="mr-3"> global</label>
+                        <label class="border-2 p-4 rounded-2xl cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition flex items-center"><input type="radio" name="mc3" value="b" class="mr-3"> market</label>
+                        <label class="border-2 p-4 rounded-2xl cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition flex items-center"><input type="radio" name="mc3" value="c" class="mr-3"> brand</label>
+                        <label class="border-2 p-4 rounded-2xl cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition flex items-center"><input type="radio" name="mc3" value="d" class="mr-3"> unique</label>
+                    </div>
+                </div>
+                <div data-q="mc4">
+                    <p class="mb-4 font-bold text-slate-800 text-lg">4. Small bed and breakfast address could gain a web _______.</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                        <label class="border-2 p-4 rounded-2xl cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition flex items-center"><input type="radio" name="mc4" value="a" class="mr-3"> presence</label>
+                        <label class="border-2 p-4 rounded-2xl cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition flex items-center"><input type="radio" name="mc4" value="b" class="mr-3"> site</label>
+                        <label class="border-2 p-4 rounded-2xl cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition flex items-center"><input type="radio" name="mc4" value="c" class="mr-3"> page</label>
+                        <label class="border-2 p-4 rounded-2xl cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition flex items-center"><input type="radio" name="mc4" value="d" class="mr-3"> link</label>
+                    </div>
+                </div>
+                <div data-q="mc5">
+                    <p class="mb-4 font-bold text-slate-800 text-lg">5. Research shows that activities are the key _______ of visitor satisfaction.</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                        <label class="border-2 p-4 rounded-2xl cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition flex items-center"><input type="radio" name="mc5" value="a" class="mr-3"> engine</label>
+                        <label class="border-2 p-4 rounded-2xl cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition flex items-center"><input type="radio" name="mc5" value="b" class="mr-3"> motor</label>
+                        <label class="border-2 p-4 rounded-2xl cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition flex items-center"><input type="radio" name="mc5" value="c" class="mr-3"> driver</label>
+                        <label class="border-2 p-4 rounded-2xl cursor-pointer hover:border-blue-400 hover:bg-blue-50 transition flex items-center"><input type="radio" name="mc5" value="d" class="mr-3"> reason</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section III: Verbatim Quotes -->
+        <div class="mb-16">
+            <h2 class="section-header uppercase tracking-wider">
+                <span class="bg-white/20 w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">03</span>
+                Sentence Completion (20đ)
+            </h2>
+            <p class="text-sm text-slate-500 mb-8 italic">* Các câu dưới đây trích dẫn 100% nguyên văn từ bài đọc. Điền 1 từ duy nhất.</p>
+            <div class="space-y-12">
+                <!-- P1 -->
+                <div>
+                    <div class="p-6 bg-white border-2 border-slate-100 rounded-3xl leading-relaxed text-lg shadow-sm">
+                        New Zealand is a small country of four million <b>(1)</b> <input type="text" name="f1" class="border-b-2 border-blue-400 w-28 text-center font-bold outline-none bg-blue-50/30 py-1" placeholder="...">, a long-haul flight from all the major tourist-generating markets of the world. Tourism currently makes up 9% of the country’s gross <b>(2)</b> <input type="text" name="f2" class="border-b-2 border-blue-400 w-24 text-center font-bold outline-none bg-blue-50/30 py-1" placeholder="..."> product.
+                    </div>
+                    <div class="translation-box">NZ là nước có 4 triệu <b>(1) cư dân</b>, cách các thị trường lớn một chuyến bay đường dài. Du lịch đóng góp 9% vào sản phẩm <b>(2) nội địa</b> gộp.</div>
+                </div>
+                <!-- P2 -->
+                <div>
+                    <div class="p-6 bg-white border-2 border-slate-100 rounded-3xl leading-relaxed text-lg shadow-sm">
+                        The heart of the website was a database of tourism services <b>(3)</b> <input type="text" name="f3" class="border-b-2 border-blue-400 w-28 text-center font-bold outline-none bg-blue-50/30 py-1" placeholder="...">. Any tourism-related business could be listed by filling in a simple form. This meant that even the smallest bed and breakfast address could gain a web <b>(4)</b> <input type="text" name="f4" class="border-b-2 border-blue-400 w-28 text-center font-bold outline-none bg-blue-50/30 py-1" placeholder="...">.
+                    </div>
+                    <div class="translation-box">Trọng tâm trang web là cơ sở dữ liệu các <b>(3) nhà điều hành</b> dịch vụ du lịch. Điều này giúp cả các nhà nghỉ nhỏ nhất có <b>(4) sự hiện diện</b> trên web.</div>
+                </div>
+                <!-- P3 -->
+                <div>
+                    <div class="p-6 bg-white border-2 border-slate-100 rounded-3xl leading-relaxed text-lg shadow-sm">
+                        To maintain and improve standards, organisations appearing on the website underwent an <b>(5)</b> <input type="text" name="f5" class="border-b-2 border-blue-400 w-32 text-center font-bold outline-none bg-blue-50/30 py-1" placeholder="..."> evaluation against a set of agreed national standards of quality.
+                    </div>
+                    <div class="translation-box">Để duy trì và cải thiện tiêu chuẩn, các tổ chức trên web phải trải qua đánh giá <b>(5) độc lập</b> theo các tiêu chuẩn quốc gia.</div>
+                </div>
+                <!-- P4 -->
+                <div>
+                    <div class="p-6 bg-white border-2 border-slate-100 rounded-3xl leading-relaxed text-lg shadow-sm">
+                        Another feature was an interactive journey through a number of locations chosen for <b>(6)</b> <input type="text" name="f6" class="border-b-2 border-blue-400 w-32 text-center font-bold outline-none bg-blue-50/30 py-1" placeholder="..."> films which had made use of New Zealand’s <b>(7)</b> <input type="text" name="f7" class="border-b-2 border-blue-400 w-28 text-center font-bold outline-none bg-blue-50/30 py-1" placeholder="..."> scenery.
+                    </div>
+                    <div class="translation-box">Tính năng khác là hành trình tương tác qua các địa điểm của phim <b>(6) bom tấn</b> vốn tận dụng <b>(7) phong cảnh</b> tuyệt mỹ của NZ.</div>
+                </div>
+                <!-- P5 -->
+                <div>
+                    <div class="p-6 bg-white border-2 border-slate-100 rounded-3xl leading-relaxed text-lg shadow-sm">
+                        As the site developed, additional features were added to help independent travelers devise their own <b>(8)</b> <input type="text" name="f8" class="border-b-2 border-blue-400 w-32 text-center font-bold outline-none bg-blue-50/30 py-1" placeholder="..."> itineraries. The site catalogued popular routes, highlighting different routes according to the <b>(9)</b> <input type="text" name="f9" class="border-b-2 border-blue-400 w-24 text-center font-bold outline-none bg-blue-50/30 py-1" placeholder="...">.
+                    </div>
+                    <div class="translation-box">Khi web phát triển, các tính năng được thêm để giúp du khách tự lập <b>(8) lộ trình</b> cá nhân hóa. Web liệt kê lộ trình dựa theo <b>(9) mùa</b>.</div>
+                </div>
+                <!-- P6 -->
+                <div>
+                    <div class="p-6 bg-white border-2 border-slate-100 rounded-3xl leading-relaxed text-lg shadow-sm">
+                        A Travel Planner <b>(10)</b> <input type="text" name="f10" class="border-b-2 border-blue-400 w-32 text-center font-bold outline-none bg-blue-50/30 py-1" placeholder="..."> visitors to click and ‘bookmark’ places they were interested in. The Travel Planner offered suggested routes and public <b>(11)</b> <input type="text" name="f11" class="border-b-2 border-blue-400 w-32 text-center font-bold outline-none bg-blue-50/30 py-1" placeholder="..."> options.
+                    </div>
+                    <div class="translation-box">Công cụ Planner <b>(10) cho phép</b> du khách nhấp và đánh dấu địa điểm quan tâm và gợi ý các lựa chọn <b>(11) giao thông</b> công cộng.</div>
+                </div>
+                <!-- P7 -->
+                <div>
+                    <div class="p-6 bg-white border-2 border-slate-100 rounded-3xl leading-relaxed text-lg shadow-sm">
+                        There were also links to <b>(12)</b> <input type="text" name="f12" class="border-b-2 border-blue-400 w-44 text-center font-bold outline-none bg-blue-50/30 py-1" placeholder="..."> in the area. By <b>(13)</b> <input type="text" name="f13" class="border-b-2 border-blue-400 w-32 text-center font-bold outline-none bg-blue-50/30 py-1" placeholder="..."> with the website, users could save their Travel Plan and return to it later.
+                    </div>
+                    <div class="translation-box">Có các liên kết tới <b>(12) chỗ ở</b> trong khu vực. Bằng cách <b>(13) đăng ký</b> với website, người dùng có thể lưu kế hoạch.</div>
+                </div>
+                <!-- P8 -->
+                <div>
+                    <div class="p-6 bg-white border-2 border-slate-100 rounded-3xl leading-relaxed text-lg shadow-sm">
+                        Research shows that activities are the key driver of visitor <b>(14)</b> <input type="text" name="f14" class="border-b-2 border-blue-400 w-36 text-center font-bold outline-none bg-blue-50/30 py-1" placeholder="...">. Visitors enjoy cultural activities most when they are <b>(15)</b> <input type="text" name="f15" class="border-b-2 border-blue-400 w-32 text-center font-bold outline-none bg-blue-50/30 py-1" placeholder="...">.
+                    </div>
+                    <div class="translation-box">Nghiên cứu cho thấy hoạt động là nhân tố chính của <b>(14) sự hài lòng</b> của khách. Họ thích hoạt động văn hóa nhất khi chúng mang tính <b>(15) tương tác</b>.</div>
+                </div>
+                <!-- P9 -->
+                <div>
+                    <div class="p-6 bg-white border-2 border-slate-100 rounded-3xl leading-relaxed text-lg shadow-sm">
+                        Learning about <b>(16)</b> <input type="text" name="f16" class="border-b-2 border-blue-400 w-32 text-center font-bold outline-none bg-blue-50/30 py-1" placeholder="..."> Maori life provides them with <b>(17)</b> <input type="text" name="f17" class="border-b-2 border-blue-400 w-28 text-center font-bold outline-none bg-blue-50/30 py-1" placeholder="..."> to take home. New Zealand is perceived as a safe country with a reliable transport <b>(18)</b> <input type="text" name="f18" class="border-b-2 border-blue-400 w-44 text-center font-bold outline-none bg-blue-50/30 py-1" placeholder="...">.
+                    </div>
+                    <div class="translation-box">Tìm hiểu về đời sống Maori <b>(16) truyền thống</b> giúp họ có những <b>(17) câu chuyện</b> mang về. NZ được nhìn nhận là an toàn với <b>(18) cơ sở hạ tầng</b> giao thông đáng tin cậy.</div>
+                </div>
+                <!-- P10 -->
+                <div>
+                    <div class="p-6 bg-white border-2 border-slate-100 rounded-3xl leading-relaxed text-lg shadow-sm">
+                        Most visitors stay for longer and want to see the country on what is seen as a once-in-a-<b>(19)</b> <input type="text" name="f19" class="border-b-2 border-blue-400 w-28 text-center font-bold outline-none bg-blue-50/30 py-1" placeholder="..."> visit. The website won awards for achievement and <b>(20)</b> <input type="text" name="f20" class="border-b-2 border-blue-400 w-32 text-center font-bold outline-none bg-blue-50/30 py-1" placeholder="...">.
+                    </div>
+                    <div class="translation-box">Nhiều du khách coi đây là chuyến đi <b>(19) một lần trong đời</b>. Website đã thắng giải thưởng về thành tựu và <b>(20) sự đổi mới</b>.</div>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" onclick="submitQuiz()" id="submitBtn" class="w-full bg-blue-600 text-white font-black py-6 rounded-3xl hover:bg-blue-700 transition duration-300 shadow-xl shadow-blue-200 text-2xl uppercase tracking-tighter">
+            Nộp bài & Chụp báo cáo 🚀
+        </button>
+    </form>
+
+    <!-- Result Area -->
+    <div id="resultArea" class="hidden mt-12 bg-white border-8 border-blue-50 rounded-[3rem] shadow-2xl overflow-hidden">
+        <div id="captureArea" class="p-10 md:p-16 text-center">
+            <div class="inline-block bg-amber-400 text-amber-950 px-6 py-2 rounded-full text-xs font-black uppercase tracking-widest mb-6 shadow-sm">IELTS Vocabulary Official Report</div>
+            <h2 class="text-4xl font-black text-slate-800 mb-2 uppercase tracking-tighter italic">BÁO CÁO KẾT QUẢ</h2>
+            <p id="resName" class="text-2xl font-bold text-blue-600 italic"></p>
+            <p id="resDate" class="text-slate-400 font-semibold mb-10"></p>
+            
+            <div class="flex flex-col md:flex-row justify-center items-center gap-12 mb-12">
+                <div class="relative w-48 h-48 flex items-center justify-center">
+                    <svg class="w-full h-full -rotate-90">
+                        <circle cx="96" cy="96" r="88" fill="transparent" stroke="#f1f5f9" stroke-width="12" />
+                        <circle id="progressCircle" cx="96" cy="96" r="88" fill="transparent" stroke="#0ea5e9" stroke-width="12" stroke-dasharray="552.92" stroke-dashoffset="552.92" stroke-linecap="round" />
+                    </svg>
+                    <div class="absolute flex flex-col items-center">
+                        <span id="resScore" class="text-4xl font-black text-slate-800">0/35</span>
+                        <span id="resPercent" class="text-xl font-bold text-blue-500">0%</span>
+                    </div>
+                </div>
+                <div class="text-center md:text-left">
+                    <div id="resEmoji" class="text-6xl mb-4">⭐</div>
+                    <div id="resRank" class="text-3xl font-black text-slate-800 uppercase mb-2">HÀNH TRÌNH BẮT ĐẦU</div>
+                    <p id="resMotivation" class="text-slate-500 font-medium max-w-xs italic">Hãy tiếp tục rèn luyện để đạt mục tiêu nhé!</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 p-6 bg-slate-50 rounded-3xl border border-slate-100">
+                <div class="flex items-center justify-center space-x-2">
+                    <span class="text-blue-500 text-lg">📚</span>
+                    <span class="text-[10px] md:text-xs font-bold text-slate-600 uppercase tracking-widest">Passage: Tourism NZ</span>
+                </div>
+                <div class="flex items-center justify-center space-x-2">
+                    <span class="text-blue-500 text-lg">⏱️</span>
+                    <span class="text-[10px] md:text-xs font-bold text-slate-600 uppercase tracking-widest">Time: 10 Mins</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="p-8 bg-blue-600 flex flex-col md:flex-row gap-4">
+            <button onclick="downloadImage()" class="flex-1 bg-white text-blue-600 py-4 rounded-2xl font-black hover:bg-slate-100 transition flex items-center justify-center shadow-lg uppercase tracking-tight">
+                💾 TẢI ẢNH BÁO CÁO (PNG)
+            </button>
+            <button onclick="window.location.reload()" class="bg-blue-900 text-white px-8 py-4 rounded-2xl font-bold hover:bg-blue-950 transition uppercase">LÀM LẠI</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const TOTAL = 35;
+    const answers = {
+        m1:'b', m2:'a', m3:'b', m4:'c', m5:'a', m6:'b', m7:'a', m8:'a', m9:'a', m10:'b',
+        mc1:'b', mc2:'b', mc3:'c', mc4:'a', mc5:'c',
+        f1:'inhabitants', f2:'domestic', f3:'operators', f4:'presence', f5:'independent',
+        f6:'blockbuster', f7:'stunning', f8:'customised', f9:'season', f10:'allowed',
+        f11:'transport', f12:'accommodation', f13:'registering', f14:'satisfaction', f15:'interactive',
+        f16:'traditional', f17:'stories', f18:'infrastructure', f19:'lifetime', f20:'innovation'
+    };
+
+    let timeLeft = 10 * 60;
+    const timerDisplay = document.getElementById('timerDisplay');
+    const timer = setInterval(() => {
+        let min = Math.floor(timeLeft / 60);
+        let sec = timeLeft % 60;
+        timerDisplay.innerText = `${min}:${sec < 10 ? '0' + sec : sec}`;
+        if (timeLeft <= 0) { clearInterval(timer); submitQuiz(); }
+        timeLeft--;
+    }, 1000);
+
+    document.getElementById('testDate').valueAsDate = new Date();
+
+    function submitQuiz() {
+        clearInterval(timer);
+        const form = document.getElementById('quizForm');
+        const formData = new FormData(form);
+        let score = 0;
+
+        // Grade Section 1
+        for(let i=1; i<=10; i++){
+            const el = form['m'+i];
+            if(el.value === answers['m'+i]) { score++; el.classList.add('correct-input'); }
+            else { 
+                el.classList.add('incorrect-input');
+                const h = document.createElement('span'); h.className='answer-hint'; 
+                h.innerText=`[Đúng: ${answers['m'+i].toUpperCase()}]`;
+                el.parentNode.appendChild(h);
+            }
+            el.disabled = true;
+        }
+
+        // Grade Section 2
+        for(let i=1; i<=5; i++){
+            const choice = formData.get('mc'+i);
+            if(choice === answers['mc'+i]) score++;
+            const radios = form['mc'+i];
+            Array.from(radios).forEach(r => {
+                if(r.value === answers['mc'+i]) r.parentNode.classList.add('correct-input');
+                else if(r.checked) r.parentNode.classList.add('incorrect-input');
+                r.disabled = true;
+            });
+        }
+
+        // Grade Section 3
+        for(let i=1; i<=20; i++){
+            const el = form['f'+i];
+            const val = el.value.toLowerCase().trim();
+            const correct = answers['f'+i];
+            if(val === correct || (i===8 && val === 'customized')){ score++; el.classList.add('correct-input'); }
+            else { 
+                el.classList.add('incorrect-input');
+                const h = document.createElement('span'); h.className='answer-hint'; h.innerText=`(${correct})`;
+                el.parentNode.appendChild(h);
+            }
+            el.disabled = true;
+        }
+
+        const percent = Math.round((score / TOTAL) * 100);
+        
+        document.getElementById('submitBtn').classList.add('hidden');
+        document.getElementById('setupSection').classList.add('hidden');
+        document.getElementById('resultArea').classList.remove('hidden');
+        
+        document.getElementById('resName').innerText = document.getElementById('studentName').value || "Learner";
+        document.getElementById('resDate').innerText = "Date: " + document.getElementById('testDate').value;
+        document.getElementById('resScore').innerText = `${score}/35`;
+        document.getElementById('resPercent').innerText = `${percent}%`;
+
+        const offset = 552.92 - (percent / 100 * 552.92);
+        document.getElementById('progressCircle').style.strokeDashoffset = offset;
+
+        const emoji = document.getElementById('resEmoji');
+        const rank = document.getElementById('resRank');
+        const motivation = document.getElementById('resMotivation');
+
+        if(percent >= 90) { emoji.innerText = "🏆"; rank.innerText = "EXPERT LEVEL"; motivation.innerText = "Xuất sắc! Bạn đã hoàn toàn làm chủ từ vựng của bài này."; }
+        else if(percent >= 70) { emoji.innerText = "🔥"; rank.innerText = "ADVANCED"; motivation.innerText = "Rất tốt! Bạn có vốn từ vựng học thuật rất ổn định."; }
+        else if(percent >= 50) { emoji.innerText = "🌱"; rank.innerText = "INTERMEDIATE"; motivation.innerText = "Khá tốt. Hãy chú ý hơn các cụm Collocations nhé!"; }
+        else { emoji.innerText = "💪"; rank.innerText = "BEGINNER"; motivation.innerText = "Đừng nản lòng. IELTS là một hành trình dài, hãy cố gắng nhé!"; }
+
+        window.scrollTo({ top: document.getElementById('resultArea').offsetTop - 50, behavior: 'smooth' });
+    }
+
+    function downloadImage() {
+        const target = document.getElementById('captureArea');
+        html2canvas(target, { scale: 2, backgroundColor: "#ffffff" }).then(canvas => {
+            const link = document.createElement('a');
+            link.download = `IELTS_Report_${document.getElementById('studentName').value || 'Student'}.png`;
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+        });
+    }
+</script>
+
+</body>
+</html>
